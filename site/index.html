@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Meet bosh: an experimental Rust shell with environment provenance, explicit configuration, and native interactive tools. Try it on Linux or explore the experimental Homebrew build."
+    />
+    <meta name="theme-color" content="#f7f7ef" />
+    <meta property="og:title" content="bosh — A shell that shows its work." />
+    <meta
+      property="og:description"
+      content="Know where your environment comes from. Make your terminal your own. An experimental shell, written in Rust."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://mitsuboshi.github.io/bosh-site/" />
+    <title>bosh — A shell that shows its work.</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="assets/style.css" />
+    <script src="assets/app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header wrap">
+      <a class="wordmark" href="./" aria-label="bosh home"
+        ><span class="logo-prompt" aria-hidden="true">›_</span>bosh<span
+          class="wordmark-dot"
+          >.</span
+        ></a
+      >
+      <nav aria-label="Main navigation">
+        <a href="#features">Why bosh</a>
+        <a href="#install">Install</a>
+        <a href="#learn">Docs</a>
+        <a class="github-link" href="https://github.com/MITSUBOSHI/bosh"
+          >GitHub <span aria-hidden="true">↗</span></a
+        >
+      </nav>
+    </header>
+    <main id="main">
+      <section class="hero wrap" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <a
+            class="release-pill"
+            href="https://github.com/MITSUBOSHI/bosh/releases/tag/v0.1.0"
+            ><span class="status-dot" aria-hidden="true"></span> v0.1.0
+            <span class="pill-divider">/</span> Experimental release
+            <span aria-hidden="true">↗</span></a
+          >
+          <h1 id="hero-title">
+            A shell that<br />shows its
+            <span class="accent-word"
+              >work<span class="accent-period">.</span></span
+            >
+          </h1>
+          <p class="hero-description">
+            Know where your environment comes from.<br class="desktop-break" />
+            Make your terminal your own.
+          </p>
+          <p class="hero-detail">
+            bosh is a shell written in Rust, with environment provenance,
+            explicit configuration, and native interactive tools.
+          </p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#install"
+              >Try bosh <span aria-hidden="true">↓</span></a
+            ><a
+              class="text-link"
+              href="https://github.com/MITSUBOSHI/bosh/blob/main/docs/README.md"
+              >Read the docs <span aria-hidden="true">↗</span></a
+            >
+          </div>
+          <p class="hero-footnote">
+            Built for curious people at the command line.
+          </p>
+        </div>
+        <figure class="terminal-figure">
+          <div class="terminal">
+            <div class="terminal-bar">
+              <span class="window-dots" aria-hidden="true"
+                ><i></i><i></i><i></i></span
+              ><span>bosh — a little more clarity</span
+              ><span class="terminal-corner" aria-hidden="true">⌘</span>
+            </div>
+            <div class="terminal-body">
+              <p class="terminal-comment">
+                # Where did this variable come from?
+              </p>
+              <p class="command-line">
+                <span class="prompt" aria-hidden="true">❯</span
+                ><code>bosh-env explain EDITOR</code>
+              </p>
+              <dl class="env-output">
+                <div>
+                  <dt>name</dt>
+                  <dd>EDITOR</dd>
+                </div>
+                <div>
+                  <dt>value</dt>
+                  <dd class="terminal-accent">[redacted]</dd>
+                </div>
+                <div>
+                  <dt>exported</dt>
+                  <dd>true</dd>
+                </div>
+                <div>
+                  <dt>readonly</dt>
+                  <dd>false</dd>
+                </div>
+                <div class="source-row">
+                  <dt>source</dt>
+                  <dd>/home/you/.config/bosh/init.bosh</dd>
+                </div>
+              </dl>
+              <div class="terminal-separator"></div>
+              <p class="terminal-comment"># Your session, your settings.</p>
+              <p class="command-line">
+                <span class="prompt" aria-hidden="true">❯</span
+                ><code>bosh-prompt theme git</code>
+              </p>
+              <p class="command-line last-command">
+                <span class="prompt" aria-hidden="true">❯</span
+                ><span class="cursor" aria-hidden="true"></span>
+              </p>
+            </div>
+            <div class="terminal-status">
+              <span
+                ><span class="status-dot" aria-hidden="true"></span> explicit by
+                design</span
+              ><span>Rust / UTF-8</span>
+            </div>
+          </div>
+          <figcaption>
+            <span class="caption-index">01</span> Example session. Commands are
+            not run in your browser.
+          </figcaption>
+        </figure>
+      </section>
+      <div class="principles wrap" aria-label="Project priorities">
+        <span>Built in <strong>Rust</strong></span
+        ><span>Environment <strong>provenance</strong></span
+        ><span>Configuration <strong>you control</strong></span
+        ><span>POSIX <strong>as a goal</strong></span>
+      </div>
+
+      <section
+        class="features wrap section-space"
+        id="features"
+        aria-labelledby="features-title"
+      >
+        <div class="section-intro">
+          <p class="eyebrow">01 / UNDER THE PROMPT</p>
+          <h2 id="features-title">Less guesswork.<br />More understanding.</h2>
+          <p>
+            A terminal is personal. Its behavior should be understandable, too.
+          </p>
+        </div>
+        <div class="feature-list">
+          <article class="feature">
+            <span class="feature-number" aria-hidden="true">01</span>
+            <div>
+              <h3>Follow the environment.</h3>
+              <p>
+                See whether a variable was inherited, assigned, loaded from a
+                file, or changed by direnv. Explanations show its source and
+                redact its value.
+              </p>
+              <a
+                href="https://github.com/MITSUBOSHI/bosh/blob/main/README.md#inspect-the-environment"
+                >Explore environment provenance
+                <span aria-hidden="true">↗</span></a
+              >
+            </div>
+            <span class="feature-symbol" aria-hidden="true">↳</span>
+          </article>
+          <article class="feature">
+            <span class="feature-number" aria-hidden="true">02</span>
+            <div>
+              <h3>Keep configuration deliberate.</h3>
+              <p>
+                Load trusted plugins explicitly. Sync project environments
+                through direnv’s existing authorization. Configuration starts
+                with a choice you make.
+              </p>
+              <a
+                href="https://github.com/MITSUBOSHI/bosh/blob/main/docs/plugins.md"
+                >Meet bosh plugins <span aria-hidden="true">↗</span></a
+              >
+            </div>
+            <span class="feature-symbol" aria-hidden="true">⊞</span>
+          </article>
+          <article class="feature">
+            <span class="feature-number" aria-hidden="true">03</span>
+            <div>
+              <h3>Make room for your workflow.</h3>
+              <p>
+                Native key bindings, custom widgets, prompt themes, and opt-in
+                shared history. Familiar ideas, built around bosh’s own APIs.
+              </p>
+              <a
+                href="https://github.com/MITSUBOSHI/bosh/blob/main/docs/interactive.md"
+                >Shape your session <span aria-hidden="true">↗</span></a
+              >
+            </div>
+            <span class="feature-symbol" aria-hidden="true">⌁</span>
+          </article>
+        </div>
+      </section>
+
+      <section
+        class="install-section"
+        id="install"
+        aria-labelledby="install-title"
+      >
+        <div class="wrap install-wrap">
+          <div class="install-intro">
+            <p class="eyebrow">02 / YOUR NEXT PROMPT</p>
+            <h2 id="install-title">Take bosh<br />for a spin.</h2>
+            <p>
+              Start it as a child shell.<br />Your login shell stays right where
+              it is.
+            </p>
+            <a
+              class="release-link"
+              href="https://github.com/MITSUBOSHI/bosh/releases/tag/v0.1.0"
+              >Release notes &amp; all downloads
+              <span aria-hidden="true">↗</span></a
+            ><span class="install-version"
+              >CURRENT RELEASE <strong>0.1.0</strong></span
+            >
+          </div>
+          <div class="install-content">
+            <div
+              class="platform-tabs"
+              aria-label="Installation platforms"
+              hidden
+            >
+              <button type="button" id="tab-ubuntu" data-platform="ubuntu">
+                Ubuntu</button
+              ><button type="button" id="tab-arch" data-platform="arch">
+                Arch Linux</button
+              ><button type="button" id="tab-macos" data-platform="macos">
+                macOS</button
+              ><button type="button" id="tab-source" data-platform="source">
+                Source
+              </button>
+            </div>
+            <article
+              class="platform-panel"
+              id="panel-ubuntu"
+              data-panel="ubuntu"
+              aria-labelledby="ubuntu-title"
+            >
+              <div class="panel-heading">
+                <h3 id="ubuntu-title">Ubuntu 24.04</h3>
+                <span class="platform-meta">x86_64 · .deb</span>
+              </div>
+              <p>
+                Download the package and checksums into the same directory, then
+                run:
+              </p>
+              <div class="download-links">
+                <a
+                  href="https://github.com/MITSUBOSHI/bosh/releases/download/v0.1.0/bosh-shell_0.1.0-1_amd64.deb"
+                  >Download .deb <span aria-hidden="true">↓</span></a
+                ><a
+                  href="https://github.com/MITSUBOSHI/bosh/releases/download/v0.1.0/SHA256SUMS"
+                  >SHA256SUMS <span aria-hidden="true">↓</span></a
+                >
+              </div>
+              <div class="code-block">
+                <button
+                  class="copy-button"
+                  type="button"
+                  data-copy="ubuntu-code"
+                  aria-label="Copy Ubuntu install commands"
+                  hidden
+                >
+                  Copy
+                </button>
+                <pre
+                  tabindex="0"
+                  id="ubuntu-code"
+                ><code>sha256sum --ignore-missing --check SHA256SUMS
+sudo apt install ./bosh-shell_0.1.0-1_amd64.deb
+bosh-shell</code></pre>
+              </div>
+              <p class="install-note">
+                Installation tested in Ubuntu 24.04 containers. No APT
+                repository is configured: use the downloaded file, not
+                <code>apt install bosh-shell</code>.
+              </p>
+            </article>
+            <article
+              class="platform-panel"
+              id="panel-arch"
+              data-panel="arch"
+              aria-labelledby="arch-title"
+            >
+              <div class="panel-heading">
+                <h3 id="arch-title">Arch Linux</h3>
+                <span class="platform-meta">x86_64 · rolling</span>
+              </div>
+              <p>
+                Download the package and checksums into the same directory, then
+                run:
+              </p>
+              <div class="download-links">
+                <a
+                  href="https://github.com/MITSUBOSHI/bosh/releases/download/v0.1.0/bosh-shell-0.1.0-1-x86_64.pkg.tar.zst"
+                  >Download package <span aria-hidden="true">↓</span></a
+                ><a
+                  href="https://github.com/MITSUBOSHI/bosh/releases/download/v0.1.0/SHA256SUMS"
+                  >SHA256SUMS <span aria-hidden="true">↓</span></a
+                >
+              </div>
+              <div class="code-block">
+                <button
+                  class="copy-button"
+                  type="button"
+                  data-copy="arch-code"
+                  aria-label="Copy Arch Linux install commands"
+                  hidden
+                >
+                  Copy
+                </button>
+                <pre
+                  tabindex="0"
+                  id="arch-code"
+                ><code>sha256sum --ignore-missing --check SHA256SUMS
+sudo pacman -U ./bosh-shell-0.1.0-1-x86_64.pkg.tar.zst
+bosh-shell</code></pre>
+              </div>
+              <p class="install-note">
+                Installation tested in Arch Linux containers. This is a direct
+                package download; there is no AUR listing or official repository
+                package.
+              </p>
+            </article>
+            <article
+              class="platform-panel"
+              id="panel-macos"
+              data-panel="macos"
+              aria-labelledby="macos-title"
+            >
+              <div class="panel-heading">
+                <h3 id="macos-title">macOS</h3>
+                <span class="platform-meta">Apple Silicon + Intel</span>
+              </div>
+              <p>
+                Install from our Homebrew tap. The formula downloads the source
+                and builds it with the pinned Rust toolchain.
+              </p>
+              <div class="download-links">
+                <a href="https://github.com/MITSUBOSHI/homebrew-tap"
+                  >View the Homebrew tap <span aria-hidden="true">↗</span></a
+                >
+              </div>
+              <div class="code-block">
+                <button
+                  class="copy-button"
+                  type="button"
+                  data-copy="macos-code"
+                  aria-label="Copy macOS install commands"
+                  hidden
+                >
+                  Copy
+                </button>
+                <pre
+                  tabindex="0"
+                  id="macos-code"
+                ><code>brew install MITSUBOSHI/tap/bosh-shell
+bosh-shell</code></pre>
+              </div>
+              <p class="install-note macos-warning">
+                <strong>Experimental · runtime validation pending.</strong> Both
+                targets passed cross-compilation checks. Native macOS and
+                Homebrew execution tests still await approval. No prebuilt
+                bottle is available.
+              </p>
+            </article>
+            <article
+              class="platform-panel"
+              id="panel-source"
+              data-panel="source"
+              aria-labelledby="source-title"
+            >
+              <div class="panel-heading">
+                <h3 id="source-title">Build from source</h3>
+                <span class="platform-meta">Rust 1.101.0</span>
+              </div>
+              <p>
+                With Git, rustup, and a native C toolchain installed, build the
+                versioned release:
+              </p>
+              <div class="download-links">
+                <a href="https://github.com/MITSUBOSHI/bosh/tree/v0.1.0"
+                  >Browse release source <span aria-hidden="true">↗</span></a
+                >
+              </div>
+              <div class="code-block">
+                <button
+                  class="copy-button"
+                  type="button"
+                  data-copy="source-code"
+                  aria-label="Copy source build commands"
+                  hidden
+                >
+                  Copy
+                </button>
+                <pre
+                  tabindex="0"
+                  id="source-code"
+                ><code>git clone --branch v0.1.0 --depth 1 https://github.com/MITSUBOSHI/bosh.git
+cd bosh
+cargo build --release --locked
+./target/release/bosh</code></pre>
+              </div>
+              <p class="install-note">
+                The repository pins its Rust toolchain. Linux is the validated
+                runtime; macOS runtime verification is pending. Windows is not
+                supported.
+              </p>
+            </article>
+            <p class="copy-status" role="status" aria-live="polite"></p>
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="learn wrap section-space"
+        id="learn"
+        aria-labelledby="learn-title"
+      >
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">03 / KEEP EXPLORING</p>
+            <h2 id="learn-title">
+              A little further<br />down the command line.
+            </h2>
+          </div>
+          <p>Start with the basics.<br />Stay for the details.</p>
+        </div>
+        <div class="resource-grid">
+          <a
+            class="resource"
+            href="https://github.com/MITSUBOSHI/bosh/blob/main/README.md"
+            ><span class="resource-label"
+              >GET STARTED <span aria-hidden="true">↗</span></span
+            >
+            <h3>Your first session</h3>
+            <p>
+              Build, launch, inspect an environment, and load your first plugin.
+            </p>
+            <span class="resource-bottom"
+              >Read the guide <span aria-hidden="true">→</span></span
+            ></a
+          >
+          <a
+            class="resource"
+            href="https://github.com/MITSUBOSHI/bosh/blob/main/docs/README.md"
+            ><span class="resource-label"
+              >DOCUMENTATION <span aria-hidden="true">↗</span></span
+            >
+            <h3>How bosh works</h3>
+            <p>
+              Explore the shell design, interactive APIs, security boundaries,
+              and plans.
+            </p>
+            <span class="resource-bottom"
+              >Open the docs <span aria-hidden="true">→</span></span
+            ></a
+          >
+          <a class="resource" href="https://github.com/MITSUBOSHI/bosh/issues"
+            ><span class="resource-label"
+              >CONTRIBUTE <span aria-hidden="true">↗</span></span
+            >
+            <h3>Help shape the shell</h3>
+            <p>
+              Report a bug, share a use case, or discuss what should come next.
+            </p>
+            <span class="resource-bottom"
+              >Join on GitHub <span aria-hidden="true">→</span></span
+            ></a
+          >
+        </div>
+        <aside class="development-note" aria-labelledby="status-title">
+          <span class="note-mark" aria-hidden="true">↗</span>
+          <div>
+            <h3 id="status-title">Small version number. Clear intentions.</h3>
+            <p>
+              bosh is under active development. Full POSIX conformance and zsh
+              compatibility are not complete; existing zsh plugins may need
+              porting. Try it alongside your current shell before making it your
+              daily driver.
+            </p>
+            <a
+              href="https://github.com/MITSUBOSHI/bosh/blob/main/docs/implementation-status.md"
+              >See what works, and what’s next
+              <span aria-hidden="true">↗</span></a
+            >
+          </div>
+          <span class="status-label">WORK IN PROGRESS</span>
+        </aside>
+      </section>
+    </main>
+    <footer class="site-footer wrap">
+      <div>
+        <a class="wordmark" href="./" aria-label="bosh home"
+          >bosh<span class="wordmark-dot">.</span></a
+        >
+        <p>A personal shell. An open development process.</p>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/MITSUBOSHI/bosh">Source</a
+        ><a href="https://github.com/MITSUBOSHI/bosh/releases">Releases</a
+        ><a href="https://github.com/MITSUBOSHI/bosh/blob/main/LICENSE"
+          >License</a
+        ><a href="https://github.com/MITSUBOSHI/bosh-site">This website</a>
+      </div>
+      <p class="license-note">
+        © 2026 MITSUBOSHI and contributors.<br />Custom use-restricted license.
+        Not standard MIT.
+      </p>
+    </footer>
+  </body>
+</html>
