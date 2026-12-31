@@ -18,7 +18,7 @@ test("platform tabs expose the matching commands and limitations", async ({
   );
   await page.getByRole("tab", { name: "macOS" }).press("ArrowRight");
   await expect(page.getByRole("tab", { name: "Source" })).toBeFocused();
-  await expect(page.getByRole("tabpanel")).toContainText("--branch v0.1.1");
+  await expect(page.getByRole("tabpanel")).toContainText("--branch v0.2.0");
   await page.keyboard.press("Home");
   await expect(page.getByRole("tab", { name: "Ubuntu" })).toBeFocused();
   await page.keyboard.press("ArrowLeft");
