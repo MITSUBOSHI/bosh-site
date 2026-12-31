@@ -1,12 +1,12 @@
 :root {
-  --paper: #f7f7ef;
-  --ink: #1c362c;
-  --muted: #566459;
-  --green: #204d3a;
-  --forest: #173e32;
+  --paper: #f5f7fb;
+  --ink: #1c304a;
+  --muted: #526277;
+  --blue: #234f7f;
+  --navy: #193b63;
   --orange: #b74c22;
   --peach: #f5a76c;
-  --line: #d7dbcf;
+  --line: #d5dde8;
   --mono: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
   --sans: Inter, "Helvetica Neue", Arial, sans-serif;
 }
@@ -81,7 +81,7 @@ pre:focus-visible,
   font-family: var(--mono);
   font-size: 24px;
   letter-spacing: -6px;
-  background: var(--forest);
+  background: var(--navy);
   color: var(--peach);
   width: 38px;
   height: 38px;
@@ -140,8 +140,8 @@ pre:focus-visible,
   align-items: center;
   gap: 10px;
   text-decoration: none;
-  border: 1px solid #c9d5c5;
-  background: #eef2e6;
+  border: 1px solid #c8d5e6;
+  background: #eaf0f8;
   border-radius: 30px;
   padding: 6px 12px;
   white-space: nowrap;
@@ -150,14 +150,14 @@ pre:focus-visible,
   display: inline-block;
   width: 6px;
   height: 6px;
-  background: #498560;
+  background: #4779ac;
   border-radius: 50%;
 }
 .pill-divider {
-  color: #7a8577;
+  color: #708096;
 }
 .release-pill:hover {
-  border-color: var(--green);
+  border-color: var(--blue);
 }
 h1,
 h2,
@@ -173,7 +173,7 @@ h1 {
   margin: 27px 0 25px;
 }
 .accent-word {
-  color: var(--green);
+  color: var(--blue);
 }
 .accent-period {
   color: var(--orange);
@@ -207,12 +207,12 @@ h1 {
   padding: 13px 21px;
 }
 .button-primary {
-  background: var(--forest);
+  background: var(--navy);
   color: var(--paper);
-  border: 1px solid var(--forest);
+  border: 1px solid var(--navy);
 }
 .button-primary:hover {
-  background: #28563e;
+  background: #244f7e;
 }
 .text-link {
   font-size: 13px;
@@ -238,22 +238,22 @@ h1 {
   position: relative;
 }
 .terminal {
-  background: #112f26;
-  border: 1px solid #2b4e3e;
+  background: #102841;
+  border: 1px solid #2e4b6c;
   border-radius: 9px;
-  box-shadow: 12px 15px 0 #e7e9dd;
+  box-shadow: 12px 15px 0 #e1e7f0;
   overflow: hidden;
-  color: #dce5d5;
+  color: #dce6f2;
 }
 .terminal-bar {
   display: flex;
   gap: 13px;
   align-items: center;
-  border-bottom: 1px solid #355044;
+  border-bottom: 1px solid #344e6c;
   padding: 16px 19px;
   font-family: var(--mono);
   font-size: 10px;
-  color: #c0cbbd;
+  color: #becddd;
 }
 .window-dots {
   display: flex;
@@ -263,7 +263,7 @@ h1 {
   display: block;
   width: 7px;
   height: 7px;
-  background: #7f9684;
+  background: #8198b3;
   border-radius: 50%;
 }
 .window-dots i:first-child {
@@ -274,7 +274,7 @@ h1 {
 }
 .terminal-corner {
   margin-left: auto;
-  color: #97ad98;
+  color: #98aec9;
   font-size: 14px;
 }
 .terminal-body {
@@ -284,7 +284,7 @@ h1 {
   line-height: 1.9;
 }
 .terminal-comment {
-  color: #a1b6a3;
+  color: #a0b5cf;
   font-size: 11px;
   margin-bottom: 8px;
 }
@@ -310,7 +310,7 @@ h1 {
   gap: 12px;
 }
 .env-output dt {
-  color: #9db4a1;
+  color: #9eb5d1;
   min-width: 64px;
 }
 .env-output dt:after {
@@ -318,7 +318,7 @@ h1 {
 }
 .env-output dd {
   margin: 0;
-  color: #dfebda;
+  color: #dfeafa;
 }
 .env-output .terminal-accent {
   color: var(--peach);
@@ -328,12 +328,12 @@ h1 {
   margin-top: 10px;
 }
 .env-output .source-row dd {
-  color: #b9d2ab;
+  color: #bad3f0;
   overflow-wrap: anywhere;
 }
 .terminal-separator {
   height: 1px;
-  background: #315044;
+  background: #304e70;
   margin: 22px 0;
 }
 .last-command {
@@ -347,8 +347,8 @@ h1 {
   background: var(--peach);
 }
 .terminal-status {
-  border-top: 1px solid #355044;
-  color: #bed0b9;
+  border-top: 1px solid #344e6c;
+  color: #bdcfe7;
   display: flex;
   justify-content: space-between;
   font-family: var(--mono);
@@ -356,7 +356,7 @@ h1 {
   padding: 10px 17px;
 }
 .terminal-status .status-dot {
-  background: #bad198;
+  background: #9ac0eb;
   margin-right: 5px;
 }
 .terminal-figure figcaption {
@@ -464,11 +464,11 @@ h2 {
   font-size: 25px;
   margin-left: auto;
   flex-shrink: 0;
-  color: #617965;
+  color: #607a99;
   line-height: 1.2;
 }
 .install-section {
-  background: var(--forest);
+  background: var(--navy);
   color: var(--paper);
 }
 .install-wrap {
@@ -488,13 +488,13 @@ h2 {
 }
 .install-intro > p:not(.eyebrow) {
   font-size: 15px;
-  color: #c0d0c1;
+  color: #c0cfe2;
   line-height: 1.7;
 }
 .release-link {
   font-size: 12px;
   text-decoration: none;
-  color: #e5ecdc;
+  color: #e2ebf6;
   display: block;
   margin-top: 24px;
 }
@@ -506,7 +506,7 @@ h2 {
   gap: 18px;
   font-family: var(--mono);
   font-size: 9px;
-  color: #b1c7b6;
+  color: #b0c7e2;
   margin-top: 47px;
 }
 .install-version strong {
@@ -518,12 +518,12 @@ h2 {
 }
 .platform-tabs {
   display: flex;
-  border-bottom: 1px solid #4c6859;
+  border-bottom: 1px solid #4c6788;
   gap: 27px;
   margin-bottom: 26px;
 }
 .platform-tabs button {
-  color: #c0d0c1;
+  color: #c0cfe2;
   background: transparent;
   border: 0;
   border-bottom: 2px solid transparent;
@@ -558,7 +558,7 @@ h2 {
 .platform-meta {
   font-family: var(--mono);
   font-size: 10px;
-  color: #b7cbbd;
+  color: #b5cae3;
 }
 .platform-panel {
   margin-bottom: 35px;
@@ -568,7 +568,7 @@ h2 {
 }
 .platform-panel > p {
   font-size: 13px;
-  color: #c6d7c8;
+  color: #c6d6e9;
   line-height: 1.7;
   margin-bottom: 13px;
 }
@@ -587,8 +587,8 @@ h2 {
 }
 .code-block {
   position: relative;
-  background: #0e2b22;
-  border: 1px solid #486351;
+  background: #102b48;
+  border: 1px solid #496789;
   border-radius: 5px;
   padding: 45px 18px 18px;
   margin-bottom: 15px;
@@ -600,7 +600,7 @@ h2 {
   line-height: 2;
   font-family: var(--mono);
   padding-bottom: 3px;
-  color: #edf1e4;
+  color: #eaf1fc;
 }
 .code-block code {
   font: inherit;
@@ -609,20 +609,20 @@ h2 {
   position: absolute;
   right: 11px;
   top: 10px;
-  background: #264a38;
-  color: #e0e9d8;
-  border: 1px solid #506b55;
+  background: #294e76;
+  color: #e0eafa;
+  border: 1px solid #526f92;
   border-radius: 3px;
   padding: 3px 9px;
   font-size: 10px;
 }
 .copy-button:hover {
-  background: #3c5c46;
+  background: #3a608b;
 }
 .platform-panel .install-note {
   font-size: 11px;
   line-height: 1.7;
-  color: #bbd0bf;
+  color: #bbcee5;
   margin-bottom: 0;
 }
 .install-note code {
@@ -665,7 +665,7 @@ h2 {
   display: flex;
   flex-direction: column;
   text-decoration: none;
-  border-top: 1px solid #aab9a5;
+  border-top: 1px solid #a7b8d0;
   padding: 22px 0 20px;
   transition: border-color 0.15s;
 }
@@ -714,14 +714,14 @@ h2 {
 .development-note {
   display: flex;
   gap: 26px;
-  background: #eaf0e2;
+  background: #e9eff8;
   padding: 30px 32px;
   margin-top: 46px;
-  border-left: 2px solid #a6b89a;
+  border-left: 2px solid #9cb4d3;
 }
 .note-mark {
   font-size: 27px;
-  color: var(--green);
+  color: var(--blue);
   line-height: 1.2;
 }
 .development-note h3 {
@@ -1020,7 +1020,7 @@ h2 {
     font-size: 9px;
   }
   .terminal {
-    box-shadow: 7px 8px 0 #e7e9dd;
+    box-shadow: 7px 8px 0 #e1e7f0;
   }
   .terminal-bar {
     padding: 13px 14px;

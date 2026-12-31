@@ -6,7 +6,7 @@ Help a visitor understand what bosh does, try the experimental release on a supp
 
 ## Content and visual direction
 
-Use English to match project documentation. Lead with environment provenance, followed by explicit configuration and native interactive controls. Use an original cream/forest/orange palette, strong typography, a terminal example, and clear numbered sections. No external fonts, trackers, stock imagery or runtime APIs. All content, links and install instructions work without JavaScript. JavaScript progressively enhances platform tabs and copy controls.
+Use English to match project documentation. Lead with environment provenance, followed by explicit configuration and native interactive controls. Use an original cool-white/navy/orange palette, strong typography, a terminal example, and clear numbered sections. No external fonts, trackers, stock imagery or runtime APIs. All content, links and install instructions work without JavaScript. JavaScript progressively enhances platform tabs and copy controls.
 
 ## Accuracy
 
