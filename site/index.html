@@ -2,20 +2,28 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="Meet bosh: an experimental Rust shell with environment provenance, explicit configuration, and native interactive tools. Try it on Linux or explore the experimental Homebrew build."
+      content="A simple, security-focused Rust shell. Explicit trust, less implicit execution, and understandable controls. Experimental Linux packages and a macOS source build."
     />
     <meta name="theme-color" content="#f5f7fb" />
-    <meta property="og:title" content="bosh — A shell that shows its work." />
+    <meta
+      property="og:title"
+      content="bosh — Simple to use. Secure by design."
+    />
     <meta
       property="og:description"
-      content="Know where your environment comes from. Make your terminal your own. An experimental shell, written in Rust."
+      content="Simple to use. Secure by design. An experimental Rust shell that makes trust explicit and keeps unnecessary execution out."
     />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://mitsuboshi.github.io/bosh-site/" />
-    <title>bosh — A shell that shows its work.</title>
+    <title>bosh — Simple to use. Secure by design.</title>
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="assets/style.css" />
     <script src="assets/app.js" defer></script>
@@ -43,24 +51,24 @@
         <div class="hero-copy">
           <a
             class="release-pill"
-            href="https://github.com/MITSUBOSHI/bosh/releases/tag/v0.1.0"
-            ><span class="status-dot" aria-hidden="true"></span> v0.1.0
+            href="https://github.com/MITSUBOSHI/bosh/releases/tag/v0.1.1"
+            ><span class="status-dot" aria-hidden="true"></span> v0.1.1
             <span class="pill-divider">/</span> Experimental release
             <span aria-hidden="true">↗</span></a
           >
           <h1 id="hero-title">
-            A shell that<br />shows its
-            <span class="accent-word"
-              >work<span class="accent-period">.</span></span
+            Simple to use.<br /><span class="accent-word"
+              >Secure by design<span class="accent-period">.</span></span
             >
           </h1>
           <p class="hero-description">
-            Know where your environment comes from.<br class="desktop-break" />
-            Make your terminal your own.
+            A smaller surface for surprises.<br class="desktop-break" />
+            A simpler way to work.
           </p>
           <p class="hero-detail">
-            bosh is a shell written in Rust, with environment provenance,
-            explicit configuration, and native interactive tools.
+            bosh is a security-focused shell written in Rust. Trust is explicit,
+            environment values stay data, and drawing your prompt never runs
+            Git.
           </p>
           <div class="hero-actions">
             <a class="button button-primary" href="#install"
@@ -72,7 +80,7 @@
             >
           </div>
           <p class="hero-footnote">
-            Built for curious people at the command line.
+            Experimental software. Explicit boundaries. No sandbox claims.
           </p>
         </div>
         <figure class="terminal-figure">
@@ -151,25 +159,24 @@
       >
         <div class="section-intro">
           <p class="eyebrow">01 / UNDER THE PROMPT</p>
-          <h2 id="features-title">Less guesswork.<br />More understanding.</h2>
-          <p>
-            A terminal is personal. Its behavior should be understandable, too.
-          </p>
+          <h2 id="features-title">
+            Fewer surprises.<br />Stronger boundaries.
+          </h2>
+          <p>Security starts with what a shell chooses not to execute.</p>
         </div>
         <div class="feature-list">
           <article class="feature">
             <span class="feature-number" aria-hidden="true">01</span>
             <div>
-              <h3>Follow the environment.</h3>
+              <h3>Keep data separate from code.</h3>
               <p>
-                See whether a variable was inherited, assigned, loaded from a
-                file, or changed by direnv. Explanations show its source and
-                redact its value.
+                Inherited values are not imported as functions or reevaluated as
+                commands. Git prompts read bounded metadata instead of launching
+                helpers. Environment explanations reveal sources, not values.
               </p>
               <a
-                href="https://github.com/MITSUBOSHI/bosh/blob/main/README.md#inspect-the-environment"
-                >Explore environment provenance
-                <span aria-hidden="true">↗</span></a
+                href="https://github.com/MITSUBOSHI/bosh/blob/main/docs/security.md"
+                >Read the security design <span aria-hidden="true">↗</span></a
               >
             </div>
             <span class="feature-symbol" aria-hidden="true">↳</span>
@@ -179,9 +186,9 @@
             <div>
               <h3>Keep configuration deliberate.</h3>
               <p>
-                Load trusted plugins explicitly. Sync project environments
-                through direnv’s existing authorization. Configuration starts
-                with a choice you make.
+                Load plugins only when you choose. bosh rejects plugins writable
+                by other users and leaves direnv authorization in your hands.
+                Explicit loading still means trusting the code.
               </p>
               <a
                 href="https://github.com/MITSUBOSHI/bosh/blob/main/docs/plugins.md"
@@ -195,8 +202,9 @@
             <div>
               <h3>Make room for your workflow.</h3>
               <p>
-                Native key bindings, custom widgets, prompt themes, and opt-in
-                shared history. Familiar ideas, built around bosh’s own APIs.
+                Native key bindings, widgets, and prompt themes keep daily work
+                simple. Shared history is opt-in, stored in private files, and
+                never presented as automatic secret detection.
               </p>
               <a
                 href="https://github.com/MITSUBOSHI/bosh/blob/main/docs/interactive.md"
@@ -223,11 +231,11 @@
             </p>
             <a
               class="release-link"
-              href="https://github.com/MITSUBOSHI/bosh/releases/tag/v0.1.0"
+              href="https://github.com/MITSUBOSHI/bosh/releases/tag/v0.1.1"
               >Release notes &amp; all downloads
               <span aria-hidden="true">↗</span></a
             ><span class="install-version"
-              >CURRENT RELEASE <strong>0.1.0</strong></span
+              >CURRENT RELEASE <strong>0.1.1</strong></span
             >
           </div>
           <div class="install-content">
@@ -262,10 +270,10 @@
               </p>
               <div class="download-links">
                 <a
-                  href="https://github.com/MITSUBOSHI/bosh/releases/download/v0.1.0/bosh-shell_0.1.0-1_amd64.deb"
+                  href="https://github.com/MITSUBOSHI/bosh/releases/download/v0.1.1/bosh-shell_0.1.1-1_amd64.deb"
                   >Download .deb <span aria-hidden="true">↓</span></a
                 ><a
-                  href="https://github.com/MITSUBOSHI/bosh/releases/download/v0.1.0/SHA256SUMS"
+                  href="https://github.com/MITSUBOSHI/bosh/releases/download/v0.1.1/SHA256SUMS"
                   >SHA256SUMS <span aria-hidden="true">↓</span></a
                 >
               </div>
@@ -283,7 +291,7 @@
                   tabindex="0"
                   id="ubuntu-code"
                 ><code>sha256sum --ignore-missing --check SHA256SUMS
-sudo apt install ./bosh-shell_0.1.0-1_amd64.deb
+sudo apt install ./bosh-shell_0.1.1-1_amd64.deb
 bosh-shell</code></pre>
               </div>
               <p class="install-note">
@@ -308,10 +316,10 @@ bosh-shell</code></pre>
               </p>
               <div class="download-links">
                 <a
-                  href="https://github.com/MITSUBOSHI/bosh/releases/download/v0.1.0/bosh-shell-0.1.0-1-x86_64.pkg.tar.zst"
+                  href="https://github.com/MITSUBOSHI/bosh/releases/download/v0.1.1/bosh-shell-0.1.1-1-x86_64.pkg.tar.zst"
                   >Download package <span aria-hidden="true">↓</span></a
                 ><a
-                  href="https://github.com/MITSUBOSHI/bosh/releases/download/v0.1.0/SHA256SUMS"
+                  href="https://github.com/MITSUBOSHI/bosh/releases/download/v0.1.1/SHA256SUMS"
                   >SHA256SUMS <span aria-hidden="true">↓</span></a
                 >
               </div>
@@ -329,7 +337,7 @@ bosh-shell</code></pre>
                   tabindex="0"
                   id="arch-code"
                 ><code>sha256sum --ignore-missing --check SHA256SUMS
-sudo pacman -U ./bosh-shell-0.1.0-1-x86_64.pkg.tar.zst
+sudo pacman -U ./bosh-shell-0.1.1-1-x86_64.pkg.tar.zst
 bosh-shell</code></pre>
               </div>
               <p class="install-note">
@@ -395,7 +403,7 @@ bosh-shell</code></pre>
                 versioned release:
               </p>
               <div class="download-links">
-                <a href="https://github.com/MITSUBOSHI/bosh/tree/v0.1.0"
+                <a href="https://github.com/MITSUBOSHI/bosh/tree/v0.1.1"
                   >Browse release source <span aria-hidden="true">↗</span></a
                 >
               </div>
@@ -412,7 +420,7 @@ bosh-shell</code></pre>
                 <pre
                   tabindex="0"
                   id="source-code"
-                ><code>git clone --branch v0.1.0 --depth 1 https://github.com/MITSUBOSHI/bosh.git
+                ><code>git clone --branch v0.1.1 --depth 1 https://github.com/MITSUBOSHI/bosh.git
 cd bosh
 cargo build --release --locked
 ./target/release/bosh</code></pre>
@@ -493,7 +501,8 @@ cargo build --release --locked
               bosh is under active development. Full POSIX conformance and zsh
               compatibility are not complete; existing zsh plugins may need
               porting. Try it alongside your current shell before making it your
-              daily driver.
+              daily driver. Security-focused design is not a sandbox or an
+              independent security certification.
             </p>
             <a
               href="https://github.com/MITSUBOSHI/bosh/blob/main/docs/implementation-status.md"
