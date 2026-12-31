@@ -4,6 +4,8 @@ The project website for [bosh](https://github.com/MITSUBOSHI/bosh). Intended Git
 
 A small static site with no production dependencies, external fonts, analytics or runtime API calls. English content covers environment provenance, explicit configuration, interactive features, installation and documentation. Project documentation remains in the bosh repository.
 
+Initial screenshots: [desktop](docs/preview-desktop.png) and [mobile](docs/preview-mobile.png).
+
 ## Local development
 
 Requires Node.js 24 or newer.
